@@ -34,7 +34,12 @@ jobs:
           gc-max-store-size-linux: ${{ inputs.cache-size }}
 
       - name: Install devenv.sh
-        run: nix profile install nixpkgs#devenv
+        # Pinned rather than the floating registry ref `nixpkgs#devenv`: since
+        # 22 Dec 2026 nixpkgs-unstable ships libgit2 2.0.0, which the nix-2.35
+        # that devenv depends on fails to compile against (git-utils.cc:
+        # GIT_STATUS_OPT_* were renamed in libgit2 2.0), so the registry ref
+        # cannot be built. Move the pin forward once nixpkgs builds again.
+        run: nix profile install github:NixOS/nixpkgs/908da65117859aed46e8b0ea1b1bd866017ca97d#devenv
 
       - name: Update flake lockfile
         run: devenv update
