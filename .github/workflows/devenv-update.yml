@@ -39,8 +39,8 @@ jobs:
       - name: Update flake lockfile
         run: devenv update
 
-      - name: Run prek
-        run: devenv shell -- prek -a || true
+      - name: Run pre-commit
+        run: devenv shell -- pre-commit run -a || true
 
       - name: Test
         run: devenv test
